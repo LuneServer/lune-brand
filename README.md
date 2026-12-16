@@ -6,23 +6,33 @@
     <img src="./svg/lune-lockup-dark.svg" alt="Lune" width="216" />
   </picture>
 
-  <p><strong>Visual Identity, Horizon Marks &amp; Design Tokens</strong></p>
-  <p>The single source of truth for Lune's visual system across web, server, Unraid, and native clients.</p>
+  <p><strong>Visual Identity, Horizon Marks &amp; "The Screen-Lit Room" Design System</strong></p>
+  <p>The single source of truth for Lune's visual system across server, web, Apple, Android, and Unraid.</p>
 
   <p>
-    <a href="BRAND.md"><img src="https://img.shields.io/badge/Brand_Spec-v2.0-F5F5F7?style=flat-square&labelColor=09090B" alt="Brand Spec v2.0" height="20" /></a>
+    <a href="BRAND.md"><img src="https://img.shields.io/badge/Brand_Spec-v3.0-F5F5F7?style=flat-square&labelColor=09090B" alt="Brand Spec v3.0" height="20" /></a>
+    <a href="DESIGN.md"><img src="https://img.shields.io/badge/Design_System-DESIGN.md-F5F5F7?style=flat-square&labelColor=09090B" alt="Design System" height="20" /></a>
     <a href="tokens.css"><img src="https://img.shields.io/badge/CSS_Tokens-tokens.css-64D2FF?style=flat-square&labelColor=09090B" alt="CSS Tokens" height="20" /></a>
     <a href="tokens.json"><img src="https://img.shields.io/badge/W3C_Tokens-tokens.json-A1A1A6?style=flat-square&labelColor=09090B" alt="W3C Design Tokens" height="20" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Brand_Assets-141417?style=flat-square&labelColor=09090B" alt="License" height="20" /></a>
   </p>
 
   <p>
-    <a href="BRAND.md"><strong>Brand Guidelines</strong></a> ·
-    <a href="https://github.com/LuneServer/lune"><strong>Lune Server</strong></a> ·
-    <a href="https://github.com/LuneServer/lune-web"><strong>Web Client</strong></a> ·
-    <a href="https://github.com/LuneServer/unraid-templates"><strong>Unraid Template</strong></a>
+    <a href="BRAND.md"><strong>Brand Spec</strong></a> ·
+    <a href="DESIGN.md"><strong>Design System</strong></a> ·
+    <a href="https://github.com/LuneServer/lune"><strong>Lune Server &amp; Web</strong></a> ·
+    <a href="https://github.com/LuneServer/lune-apple"><strong>Apple</strong></a> ·
+    <a href="https://github.com/LuneServer/lune-android"><strong>Android</strong></a>
   </p>
 </div>
+
+---
+
+## Creative North Star: "The Screen-Lit Room"
+
+Lune is a dark room lit by whatever is on the screen. The artwork carries every colour; everything else is neutral obsidian, silver typography, opaque Graphite panels, and floating glass chrome that only appears where controls or navigation sit over pictures.
+
+See **[`DESIGN.md`](DESIGN.md)** for the full design system (named rules, glass & ambient wash recipes, radius ladder, components, and motion curves) and **[`BRAND.md`](BRAND.md)** for Horizon mark clearspace and brand identity rules.
 
 ---
 
@@ -45,28 +55,29 @@ The Lune Horizon mark depicts a moon rising above a widescreen horizon with thre
 
 ## Color Palette
 
-Lune uses calm, neutral obsidian surfaces and monochrome Lunar Silver chrome so media artwork carries the color.
+Lune uses calm, neutral obsidian surfaces and monochrome Lunar Silver chrome so media artwork carries the colour.
 
-| Role | Token | Dark Hex | Usage |
-|---|---|---|---|
-| **Canvas** | `--lune-canvas` | `#09090B` | Primary Obsidian application background |
-| **Surface** | `--lune-surface` | `#141417` | Graphite cards, sidebars, and panels |
-| **Elevated** | `--lune-elevated` | `#1E1E22` | Charcoal popovers, hover states, and modals |
-| **Hairline** | `--lune-hairline` | `#2C2C31` | Structural borders and dividers |
-| **Primary Ink** | `--lune-ink` | `#F5F5F7` | Lunar Silver primary text |
-| **Secondary Ink** | `--lune-ink-secondary` | `#A1A1A6` | Supporting copy and metadata |
-| **Accent** | `--lune-accent` | `#FFFFFF` | Primary CTAs & progress bars (pair with `#09090B` ink) |
-| **Telemetry** | `--lune-telemetry` | `#64D2FF` | Restrained live/telemetry/Direct Stream accent |
-| **Healthy / Warn / Danger** | `--lune-healthy` / `warning` / `danger` | `#30D158` / `#F5C451` / `#FF6961` | Status & alert tones |
+| Role | CSS Token | Dark Hex | Light Hex | Usage |
+|---|---|---|---|---|
+| **Canvas** | `--lune-bg-canvas` | `#09090B` | `#F5F5F7` | Primary Obsidian application background |
+| **Surface** | `--lune-bg-surface` | `#141417` | `#FFFFFF` | Opaque Graphite panels, sheets, and glass base (`42%` / `58%`) |
+| **Elevated** | `--lune-bg-elevated` | `#1E1E22` | `#E8E8ED` | Charcoal hover states and pre-load stage card fill |
+| **Hairline** | `--lune-hairline` | `#2C2C31` | `#D2D2D7` | Structural dividers and borders |
+| **Primary Ink** | `--lune-text-primary` | `#F5F5F7` | `#1D1D1F` | Lunar Silver primary text |
+| **Secondary Ink** | `--lune-text-secondary` | `#A1A1A6` | `#515154` | Supporting copy, metadata, and readable placeholders |
+| **Primary Pill** | `--lune-accent-primary` | `#FFFFFF` | `#1D1D1F` | Primary CTA fill (`#FFFFFF` + `#0C0D12` ink on artwork) |
+| **Live Telemetry** | `--lune-accent-telemetry` | `#64D2FF` | `#0071E3` | Live server activity & stream telemetry only |
+| **Healthy / Warn / Danger** | `--lune-status-healthy` / `warning` / `danger` | `#30D158` / `#F5C451` / `#FF6961` | `#1D8F44` / `#B27000` / `#D93025` | Status & alert tones |
 
-See [`BRAND.md`](BRAND.md) for full light-mode tokens, typography rules, clearspace requirements, and usage do's & don'ts.
+See [`BRAND.md`](BRAND.md) and [`DESIGN.md`](DESIGN.md) for glass recipes, ambient wash, radius ladder (`4 / 12 / 16 / 24 / 26 / 28 / pill`), typography scale, motion curves, and usage rules.
 
 ---
 
 ## Design Tokens
 
-- **Web / CSS:** [`tokens.css`](tokens.css) provides `--lune-*` CSS custom properties for dark default and `[data-theme="light"]`.
-- **Native / Cross-Platform:** [`tokens.json`](tokens.json) provides W3C Design Tokens format for future native clients (`lune-ios`, `lune-tv`, `lune-android`).
+- **Web / CSS:** [`tokens.css`](tokens.css) provides `--lune-*` CSS custom properties for dark default, `[data-theme="light"]`, `prefers-color-scheme: light`, and explicit `[data-theme="dark"]` cinema scopes.
+- **Native / Cross-Platform:** [`tokens.json`](tokens.json) provides W3C Design Tokens format for native clients (`lune-apple`, `lune-android`) and tooling.
+- **Impeccable Design Draft:** [`DESIGN.md`](DESIGN.md) provides the structured frontmatter and narrative design system contract shared across agents and repos.
 
 ---
 

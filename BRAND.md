@@ -1,8 +1,10 @@
-# Lune — Visual Identity Specification (v2.0)
+# Lune — Visual Identity Specification (v3.0)
 
 **Brand:** Lune  
 **Tagline:** *Your universe. Your media.*  
-**Aesthetic:** Calm, cinema-first minimalism — neutral obsidian surfaces, monochrome Lunar Silver chrome, and uniform neo-grotesque typography so artwork carries the color.
+**Creative North Star:** **The Screen-Lit Room** — neutral obsidian surfaces, adaptive floating glass chrome, and uniform neo-grotesque typography so media artwork carries every hue on screen.
+
+> For the full component recipes, layout dimensions, and Impeccable-compatible design system draft, see **[`DESIGN.md`](DESIGN.md)**. Machine-readable tokens live in **[`tokens.css`](tokens.css)** and **[`tokens.json`](tokens.json)**.
 
 ---
 
@@ -32,28 +34,91 @@ The **Horizon** mark depicts a serene moon rising above a widescreen horizon wit
 
 ## 2. Colour System
 
-Defined in [tokens.css](tokens.css) and [tokens.json](tokens.json). Neutral dark mode (`#09090B`) is the primary product canvas so posters, stills, and backdrops provide all ambient color.
+Defined in [tokens.css](tokens.css) and [tokens.json](tokens.json). Neutral dark mode (`#09090B`) is the primary product canvas so posters, stills, and backdrops provide all ambient colour. Light theme swaps the canvas and ink while keeping copy on artwork cinema-dark (`data-theme="dark"` scoped locally).
 
-| Token | Hex | Role | Contrast vs `#09090B` |
-|---|---|---|---|
-| Obsidian | `#09090B` | Primary canvas | — |
-| Graphite | `#141417` | Cards, panels, navigation | 1.1:1 |
-| Charcoal | `#1E1E22` | Elevated modals, hover surfaces, secondary buttons | 1.3:1 |
-| Hairline | `#2C2C31` | Structural dividers & borders | 1.6:1 |
-| Pure White | `#FFFFFF` | Primary action CTA fill & progress bars (pair with `#09090B` ink) | 19.8:1 (AAA) |
-| Lunar Silver | `#F5F5F7` | Primary text & wordmark | 18.2:1 (AAA) |
-| Silver Muted | `#A1A1A6` | Secondary copy & metadata | 7.6:1 (AAA) |
-| Silver Subtle | `#7C7C82` | Captions, hints, subtle labels | 4.8:1 (AA) |
-| Lunar Blue | `#64D2FF` | Restrained telemetry, live playback & Dual Audio accents | 11.7:1 (AAA) |
-| Healthy | `#30D158` | Service/node healthy & active state | 10.1:1 (AAA) |
-| Warning | `#F5C451` | Degraded / attention state | 12.1:1 (AAA) |
-| Danger | `#FF6961` | Auth failure / blocked / error / favorite heart | 7.2:1 (AAA) |
+| Token | Dark Hex | Light Hex | Role | Dark Contrast vs `#09090B` |
+|---|---|---|---|---|
+| Obsidian Canvas | `#09090B` | `#F5F5F7` | Primary canvas & base under ambient wash | — |
+| Graphite Surface | `#141417` | `#FFFFFF` | Opaque cards, sheets, panels; mixed into glass (`42%` / `58%`) | 1.1:1 |
+| Charcoal Elevated | `#1E1E22` | `#E8E8ED` | Elevated hover states, placeholders, pre-load stage fill | 1.3:1 |
+| Hairline | `#2C2C31` | `#D2D2D7` | Structural dividers & borders | 1.6:1 |
+| Pure White | `#FFFFFF` | `#1D1D1F` (canvas) / `#FFFFFF` (on art) | Primary pill CTA fill & progress bars | 19.8:1 (AAA) |
+| Pill Hover | `#E5E5EA` | `#333336` (canvas) / `#E5E5EA` (on art) | Primary pill hover fill | 16.0:1 (AAA) |
+| Pill Ink | `#0C0D12` | `#0C0D12` | Label, icon, and resume-progress track inside white pills | — |
+| Scrim Ink | `#06070E` | `#06070E` | Faintly cool near-black base of eased cinema scrims on artwork | — |
+| Lunar Silver | `#F5F5F7` | `#1D1D1F` | Primary text, active nav labels, wordmark | 18.2:1 (AAA) |
+| Silver Muted | `#A1A1A6` | `#515154` | Secondary copy, metadata, readable placeholders | 7.6:1 (AAA) |
+| Silver Subtle | `#7C7C82` | `#6E6E73` | Captions, rail group labels, meta-line separators | 4.8:1 (AA) |
+| Lunar Blue | `#64D2FF` | `#0071E3` | **Live server activity & telemetry only** (scanning, active Watch Together, stream telemetry) | 11.7:1 (AAA) |
+| Healthy | `#30D158` | `#1D8F44` | Service/node healthy & active state | 10.1:1 (AAA) |
+| Warning | `#F5C451` | `#B27000` | Degraded / attention state | 12.1:1 (AAA) |
+| Danger | `#FF6961` | `#D93025` | Auth failure / blocked / destructive error / favorite heart | 7.2:1 (AAA) |
+
+Adaptive hairlines, hover fills, and focus rings derive from `--lune-tone` (`#FFFFFF` dark, `#1D1D1F` light) at low alpha: `6%` hover fill, `8%` subtle hairline, `12%` active fill / control glass inner highlight, `14%` glass border, `55%` focus ring.
 
 ---
 
 ## 3. Typography
 
-- **Uniform Interface & Display:** Native system neo-grotesque with `Inter` cross-platform fallback (`-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif`).
-- **Wordmark & Display:** SemiBold / Bold (`600`–`700`), `-0.025em` to `-0.03em` tracking.
-- **Metadata, Badges & Numerals:** Always use the same sans-serif family with `font-variant-numeric: tabular-nums` for `4K`/`HDR`/`DUAL` pills, durations, episode codes, bitrates, and timestamps.
+- **Uniform Interface & Display:** Native system neo-grotesque with self-hosted `Inter` cross-platform fallback (`-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif`). Never load third-party fonts.
+- **OpenType Features:** Enable Inter alternate glyphs (`'cv02', 'cv03', 'cv04', 'cv11'`) globally on UI copy.
+- **Hierarchy & Tight Display Rule:** Anything `26px` or larger is bold (`700`) with negative tracking between `-0.025em` and `-0.035em`. Nothing under `18px` is tracked tighter than `-0.02em`.
+  - **Display:** `54px` (`48px` sm, `30px` phone) / `700` / `1.02` / `-0.035em` — focused hero/stage titles.
+  - **Headline:** `32px` (`26px` phone) / `700` / `1.25` / `-0.025em` — page titles.
+  - **Title:** `18px` / `600` / `1.55` / `-0.02em` — section and row headings.
+  - **Button:** `15px` / `600` / `1.0` — primary and glass pill labels.
+  - **Body:** `14px` / `400` / `1.43` — nav items, menu copy, metadata (`tabular-nums`).
+  - **Label:** `11px` / `600` / `1.45` / `+0.06em` uppercase — **strictly for group headers inside rails, sheets, and menus; never as kickers or eyebrows above page/section headings.**
 - **Monospace (Admin Only):** System monospace (`ui-monospace, 'SF Mono', Menlo, monospace`) is reserved strictly for raw file paths, invite URLs, IP addresses, and audit payloads in the Admin Console.
+
+---
+
+## 4. Creative North Star & Named Rules
+
+Lune is **"The Screen-Lit Room"** — a dark room lit only by what is playing or in focus. Every client (Web, Apple, Android) shares ten governing rules:
+
+1. **The Artwork Leads Rule:** Chrome never adds decorative colour. Every hue comes from artwork or a functional status token.
+2. **The Live Blue Rule:** Lunar Blue (`#64D2FF` / `#0071E3`) strictly signals live server activity or telemetry (library scanning, live Watch Together invites/sync, active transcode metrics). Never decorative, never on a primary button.
+3. **The Tight Display Rule:** Bold (`700`) with `-0.025em` to `-0.035em` tracking at `26px+`; never tighter than `-0.02em` below `18px`.
+4. **The Nothing Twice Rule:** A title appears once per viewer page; rows deduplicate against everything above them (matching episodes to their series).
+5. **The Floating Chrome Rule:** Navigation floats inset over the room (`12px` inset glass rail on desktop/tablet, `64px` floating glass tab pill on phones). Never a full-width top navigation bar.
+6. **The Glass Over Pictures Rule:** Translucent glass exists **only** where controls or navigation float over artwork, video, or ambient wash. Content panels, cards, modals, and form fields on canvas are opaque `bg-surface`.
+7. **The Cinema Copy Rule:** Text laid on artwork always uses dark-scoped cinema-light ink over an eased Scrim Ink gradient, in both dark and light app themes.
+8. **The One White Pill Rule:** At most one solid primary pill per viewport/context (the action the viewer came to do: Play, Resume, View series). Secondary actions are glass or plain.
+9. **The Undo, Not Confirm Rule:** Reversible removals happen immediately with a 5-second Undo toast; confirmation dialogs are reserved for irreversible actions.
+10. **The Still Room Rule:** Under `prefers-reduced-motion: reduce`, glides jump, ambient washes swap, settle animations disable, and spinners/pulses respect reduced motion.
+
+---
+
+## 5. Materials, Shape & Motion
+
+### Glass, Ambient Wash & Scrims
+- **Control Glass:** `42%` surface fill, `1px` `tone/14%` border, `inset 0 1px 0 tone/12%`, `blur(24px) saturate(1.7)` — buttons, arrows, and OSD pills over pictures.
+- **Navigation Glass:** `58%` surface fill, `1px` `tone/14%` border, `inset 0 1px 0 tone/10%`, `blur(24px) saturate(1.7)` — floating rail, phone tab pill, toasts.
+- **Ambient Wash:** Focused artwork scaled to `124%`, `blur(80px) saturate(1.6)`, `85%` opacity (`60%` light), behind a canvas veil (`38% → 62% → 80%` dark; `55% → 78% → 90%` light), cross-fading over `900ms`.
+- **Opaque Canvas Surfaces:** `bg-surface` (`#141417` dark / `#FFFFFF` light) with `1px` subtle border and `24px` corners for sheets, modals, forms, and insights/console panels.
+
+### Radius Ladder
+| Token | Value | Use |
+|---|---|---|
+| `chip` | `4px` | Small rating badges & technical spec chips |
+| `sm` | `8px` | Compact thumbnails, inline pills |
+| `control` / `md` | `12px` | Nav rows, menu items, form fields |
+| `poster` / `lg` | `16px` | Poster wall artwork cards |
+| `sheet` | `24px` | Bottom sheets, modals, phone featured cards, canvas panels |
+| `rail` | `26px` | Floating navigation rail (nests inside `28px` card language) |
+| `card` | `28px` | Featured stage cards & detail/library preview cards |
+| `pill` | `9999px` | Primary/secondary buttons, filter chips, tab pills, toasts |
+
+### Motion
+- **Stage glide:** `cubic-bezier(0.22, 1, 0.36, 1)` (`620ms` cards, `520ms` copy settle with `140ms` delay).
+- **Preview settle:** `cubic-bezier(0.16, 1, 0.3, 1)` (`260ms–380ms` hover lifts & cross-fades).
+- **UI standard:** `180ms ease` (hover fills, focus, theme transitions).
+
+---
+
+## 6. Navigation & Accessibility Floor
+
+- **Sidebar Grouping:** Top group (`Home`, `My List`, `History`, `Watch Together`, `Collections`), then `Libraries` ordered by kind (`Movies` → `TV Shows` → `Anime`, alphabetical within each), `Discover` (`Requests`), and footer (`Console` for admins, notifications, account menu housing `Pair a device`). **History** (personal insights) stays separate from **My List** (future watch queue).
+- **Icon Semantics:** Movies uses a clapperboard, Anime uses a flower (never sparkles), Collections uses stacked cards; the active route draws with a heavier icon weight.
+- **Accessibility Floor:** WCAG AA `≥ 4.5:1` contrast for all readable text, labels, placeholders, and deltas (use `Silver Muted` rather than `Silver Subtle` where legibility matters); `44px` minimum interactive touch targets on modal closes and icon controls; full keyboard/WAI-ARIA support on tablists, radiogroups, and menus; `16px` (`text-base`) inputs on phones to prevent iOS Safari zoom.
