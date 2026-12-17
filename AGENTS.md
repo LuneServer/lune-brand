@@ -16,7 +16,7 @@ This document describes the architecture, asset inventory, brand rules, and down
 
 | Repo | Local Path | How It Consumes `lune-brand` |
 |---|---|---|
-| **`LuneServer/lune-brand`** (this repo) | `../lune-brand` | Canonical brand spec (`BRAND.md`), Impeccable design system (`DESIGN.md`), design tokens (`tokens.css`, `tokens.json`), vector marks (`svg/`), and raster icons (`png/`). |
+| **`LuneServer/lune-brand`** (this repo) | `../lune-brand` | Canonical brand spec (`BRAND.md`), Impeccable design system (`DESIGN.md`) and product context (`PRODUCT.md`), design tokens (`tokens.css`, `tokens.json`), vector marks (`svg/`), and raster icons (`png/`). |
 | **`LuneServer/lune`** | `../lune` | Web client (`web/`) copies `tokens.css` -> `web/src/tokens.css`, mirrors semantic palette colors in `web/src/index.css` (`@theme`), references `DESIGN.md`, and copies `svg/lune-mark*.svg` & `svg/lune-favicon.svg` -> `web/public/`; server uses the canonical brand name & tagline (*"Your universe. Your media."*) in `GET /api/v1/system/info`. |
 | **`LuneServer/lune-apple`** | `../lune-apple` | Consumes `tokens.json`, `DESIGN.md` rules, and `svg/` geometry (via `Scripts/generate_brand_assets.swift`), mapping glass materials to native Apple Liquid Glass. |
 | **`LuneServer/lune-android`** | `../lune-android` | Consumes `tokens.json`, `DESIGN.md` rules, and `svg/` / `png/` assets for Android TV and mobile surfaces. |
@@ -29,6 +29,7 @@ This document describes the architecture, asset inventory, brand rules, and down
 lune-brand/
 ├── BRAND.md                        # Visual Identity Specification (v3.0 — "The Screen-Lit Room")
 ├── DESIGN.md                       # Canonical Impeccable Design System (frontmatter + full Screen-Lit Room spec)
+├── PRODUCT.md                      # Canonical Impeccable product context (users, positioning, principles) for all clients
 ├── tokens.css                      # CSS custom properties (--lune-*) for dark default, light mode & cinema dark scope
 ├── tokens.json                     # W3C Design Tokens format (palette, semantic, typography, radii, spacing, materials, elevation, motion)
 ├── svg/
@@ -91,7 +92,7 @@ Whenever updating assets, tokens, or design rules in `lune-brand`:
 3. **Keep raster exports synchronized:** If `svg/lune-app-icon.svg` or `svg/lune-avatar.svg` changes, regenerate all corresponding sizes in `png/` (`1024`, `512`, `192`).
 4. **Propagate to `../lune/web`:** On a task branch/worktree in `../lune`:
    - Copy `tokens.css` -> `../lune/web/src/tokens.css` and update `@theme` colors in `../lune/web/src/index.css` if palette hexes changed.
-   - Keep `../lune/DESIGN.md` (and `.impeccable/design-full.md`) aligned with `DESIGN.md`.
+   - `DESIGN.md` and `PRODUCT.md` live only in this repo; `../lune` keeps no copies, so update them here rather than downstream.
    - Copy updated `svg/lune-mark.svg` -> `../lune/web/public/lune-mark.svg`, `svg/lune-mark-light.svg` -> `../lune/web/public/lune-mark-light.svg`, and `svg/lune-favicon.svg` -> `../lune/web/public/favicon.svg`.
 5. **Check `../lune` & native client references:** Preserve stable filenames referenced externally (e.g., `png/lune-avatar-512.png` used in `../lune/deploy/unraid/lune.xml`) and keep `lune-apple` / `lune-android` token lookups compatible.
 6. **Update this `AGENTS.md`:** Document any added asset variants, token categories, or new consumer repositories.
