@@ -50,8 +50,8 @@ Defined in [tokens.css](tokens.css) and [tokens.json](tokens.json). Neutral dark
 | Silver Muted | `#A1A1A6` | `#515154` | Secondary copy, metadata, readable placeholders | 7.6:1 (AAA) |
 | Silver Subtle | `#7C7C82` | `#6E6E73` | Captions, rail group labels, meta-line separators | 4.8:1 (AA) |
 | Lunar Blue | `#64D2FF` | `#0071E3` | **Live server activity & telemetry only** (scanning, active Watch Together, stream telemetry) | 11.7:1 (AAA) |
-| Healthy | `#30D158` | `#1D8F44` | Service/node healthy & active state | 10.1:1 (AAA) |
-| Warning | `#F5C451` | `#B27000` | Degraded / attention state | 12.1:1 (AAA) |
+| Healthy | `#30D158` | `#157A37` | Service/node healthy & active state | 10.1:1 (AAA) |
+| Warning | `#F5C451` | `#945800` | Degraded / attention state | 12.1:1 (AAA) |
 | Danger | `#FF6961` | `#D93025` | Auth failure / blocked / destructive error / favorite heart | 7.2:1 (AAA) |
 
 Adaptive hairlines, hover fills, and focus rings derive from `--lune-tone` (`#FFFFFF` dark, `#1D1D1F` light) at low alpha: `6%` hover fill, `8%` subtle hairline, `12%` active fill / control glass inner highlight, `14%` glass border, `55%` focus ring.
