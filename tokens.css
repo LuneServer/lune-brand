@@ -55,6 +55,7 @@
   --lune-status-healthy: #30d158;
   --lune-status-warning: #f5c451;
   --lune-status-danger: #ff6961;
+  --lune-text-on-danger: var(--lune-pill-ink);
 
   /* Glass & Ambient Wash materials ("The Screen-Lit Room") */
   --lune-glass-control-bg: color-mix(in srgb, var(--lune-bg-surface) 42%, transparent);
@@ -148,9 +149,10 @@
   --lune-accent-telemetry: #0071e3;
   --lune-accent-telemetry-soft: rgba(0, 113, 227, 0.10);
 
-  --lune-status-healthy: #1d8f44;
-  --lune-status-warning: #b27000;
+  --lune-status-healthy: #157a37;
+  --lune-status-warning: #945800;
   --lune-status-danger: #d93025;
+  --lune-text-on-danger: #ffffff;
 
   --lune-glass-control-bg: color-mix(in srgb, var(--lune-bg-surface) 42%, transparent);
   --lune-glass-nav-bg: color-mix(in srgb, var(--lune-bg-surface) 58%, transparent);
@@ -199,9 +201,10 @@
     --lune-accent-telemetry: #0071e3;
     --lune-accent-telemetry-soft: rgba(0, 113, 227, 0.10);
 
-    --lune-status-healthy: #1d8f44;
-    --lune-status-warning: #b27000;
+    --lune-status-healthy: #157a37;
+    --lune-status-warning: #945800;
     --lune-status-danger: #d93025;
+    --lune-text-on-danger: #ffffff;
 
     --lune-ambient-opacity: 0.60;
     --lune-ambient-veil-start: 55%;
@@ -246,6 +249,7 @@
   --lune-status-healthy: #30d158;
   --lune-status-warning: #f5c451;
   --lune-status-danger: #ff6961;
+  --lune-text-on-danger: var(--lune-pill-ink);
 
   --lune-glass-control-bg: color-mix(in srgb, var(--lune-bg-surface) 42%, transparent);
   --lune-glass-nav-bg: color-mix(in srgb, var(--lune-bg-surface) 58%, transparent);

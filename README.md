@@ -67,7 +67,7 @@ Lune uses calm, neutral obsidian surfaces and monochrome Lunar Silver chrome so 
 | **Secondary Ink** | `--lune-text-secondary` | `#A1A1A6` | `#515154` | Supporting copy, metadata, and readable placeholders |
 | **Primary Pill** | `--lune-accent-primary` | `#FFFFFF` | `#1D1D1F` | Primary CTA fill (`#FFFFFF` + `#0C0D12` ink on artwork) |
 | **Live Telemetry** | `--lune-accent-telemetry` | `#64D2FF` | `#0071E3` | Live server activity & stream telemetry only |
-| **Healthy / Warn / Danger** | `--lune-status-healthy` / `warning` / `danger` | `#30D158` / `#F5C451` / `#FF6961` | `#1D8F44` / `#B27000` / `#D93025` | Status & alert tones |
+| **Healthy / Warn / Danger** | `--lune-status-healthy` / `warning` / `danger` | `#30D158` / `#F5C451` / `#FF6961` | `#157A37` / `#945800` / `#D93025` | Status & alert tones |
 
 See [`BRAND.md`](BRAND.md) and [`DESIGN.md`](DESIGN.md) for glass recipes, ambient wash, radius ladder (`4 / 12 / 16 / 24 / 26 / 28 / pill`), typography scale, motion curves, and usage rules.
 

@@ -172,7 +172,7 @@ Hairlines, fills and focus rings are the adaptive tone (`#ffffff` on dark, `#1d1
 
 ### Tertiary (functional only)
 - **Lunar Blue** (`#64d2ff`; light `#0071e3`): telemetry and live status only — a library scanning, live Watch Together invites/sync, active transcode stream telemetry.
-- **Healthy Green** (`#30d158`; light `#1d8f44`), **Warning Amber** (`#f5c451`; light `#b27000`), **Danger Coral** (`#ff6961`; light `#d93025`): status, attention badges and destructive confirmation.
+- **Healthy Green** (`#30d158`; light `#157a37`), **Warning Amber** (`#f5c451`; light `#945800`), **Danger Coral** (`#ff6961`; light `#d93025`): status, attention badges and destructive confirmation.
 
 ### Named Rules
 **The Artwork Leads Rule.** The chrome never adds colour. On a viewer surface, every hue on screen comes from a picture or from a functional status token; if a decorative tint can be removed without losing meaning, remove it.
