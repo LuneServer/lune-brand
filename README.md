@@ -20,6 +20,7 @@
   <p>
     <a href="BRAND.md"><strong>Brand Spec</strong></a> ·
     <a href="DESIGN.md"><strong>Design System</strong></a> ·
+    <a href="PRODUCT.md"><strong>Product Context</strong></a> ·
     <a href="https://github.com/LuneServer/lune"><strong>Lune Server &amp; Web</strong></a> ·
     <a href="https://github.com/LuneServer/lune-apple"><strong>Apple</strong></a> ·
     <a href="https://github.com/LuneServer/lune-android"><strong>Android</strong></a>
@@ -32,7 +33,7 @@
 
 Lune is a dark room lit by whatever is on the screen. The artwork carries every colour; everything else is neutral obsidian, silver typography, opaque Graphite panels, and floating glass chrome that only appears where controls or navigation sit over pictures.
 
-See **[`DESIGN.md`](DESIGN.md)** for the full design system (named rules, glass & ambient wash recipes, radius ladder, components, and motion curves) and **[`BRAND.md`](BRAND.md)** for Horizon mark clearspace and brand identity rules.
+See **[`DESIGN.md`](DESIGN.md)** for the full design system (named rules, glass & ambient wash recipes, radius ladder, components, and motion curves), **[`PRODUCT.md`](PRODUCT.md)** for the product context every client designs against (users, positioning, principles), and **[`BRAND.md`](BRAND.md)** for Horizon mark clearspace and brand identity rules.
 
 ---
 
@@ -78,6 +79,7 @@ See [`BRAND.md`](BRAND.md) and [`DESIGN.md`](DESIGN.md) for glass recipes, ambie
 - **Web / CSS:** [`tokens.css`](tokens.css) provides `--lune-*` CSS custom properties for dark default, `[data-theme="light"]`, `prefers-color-scheme: light`, and explicit `[data-theme="dark"]` cinema scopes.
 - **Native / Cross-Platform:** [`tokens.json`](tokens.json) provides W3C Design Tokens format for native clients (`lune-apple`, `lune-android`) and tooling.
 - **Impeccable Design Draft:** [`DESIGN.md`](DESIGN.md) provides the structured frontmatter and narrative design system contract shared across agents and repos.
+- **Impeccable Product Context:** [`PRODUCT.md`](PRODUCT.md) records who Lune is for, what it promises, and the principles behind design decisions on every client.
 
 ---
 

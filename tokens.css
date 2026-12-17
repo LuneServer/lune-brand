@@ -60,10 +60,12 @@
   /* Glass & Ambient Wash materials ("The Screen-Lit Room") */
   --lune-glass-control-bg: color-mix(in srgb, var(--lune-bg-surface) 42%, transparent);
   --lune-glass-nav-bg: color-mix(in srgb, var(--lune-bg-surface) 58%, transparent);
+  --lune-glass-popover-bg: color-mix(in srgb, var(--lune-bg-surface) 84%, transparent);
   --lune-glass-border: color-mix(in srgb, var(--lune-tone) 14%, transparent);
   --lune-glass-highlight-control: color-mix(in srgb, var(--lune-tone) 12%, transparent);
   --lune-glass-highlight-nav: color-mix(in srgb, var(--lune-tone) 10%, transparent);
   --lune-glass-blur: 24px;
+  --lune-glass-popover-blur: 28px;
   --lune-glass-saturate: 1.7;
 
   --lune-ambient-blur: 80px;
@@ -78,6 +80,14 @@
   --lune-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
   --lune-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --lune-font-features: "cv02", "cv03", "cv04", "cv11";
+  --lune-font-size-display: 54px;
+  --lune-font-size-page-title: 44px;
+  --lune-font-size-headline: 32px;
+  --lune-font-size-title: 18px;
+  --lune-font-size-panel-title: 17px;
+  --lune-font-size-button: 15px;
+  --lune-font-size-body: 14px;
+  --lune-font-size-label: 11px;
 
   /* Radii (base scale + Screen-Lit Room semantic ladder) */
   --lune-radius-chip: 4px;
@@ -86,6 +96,7 @@
   --lune-radius-control: 12px;
   --lune-radius-lg: 16px;
   --lune-radius-poster: 16px;
+  --lune-radius-still: 20px;
   --lune-radius-sheet: 24px;
   --lune-radius-rail: 26px;
   --lune-radius-card: 28px;
@@ -109,14 +120,20 @@
   --lune-shadow-poster: 0 14px 28px -16px rgba(0, 0, 0, 0.60);
   --lune-shadow-glass-control: inset 0 1px 0 var(--lune-glass-highlight-control), 0 8px 24px -10px rgba(0, 0, 0, 0.35);
   --lune-shadow-glass-nav: inset 0 1px 0 var(--lune-glass-highlight-nav), 0 18px 40px -16px rgba(0, 0, 0, 0.50);
+  --lune-shadow-popover: inset 0 1px 0 var(--lune-glass-highlight-control), 0 20px 48px -16px rgba(0, 0, 0, 0.55);
 
   /* Motion */
   --lune-ease-stage: cubic-bezier(0.22, 1, 0.36, 1);
   --lune-ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --lune-ease-fade: cubic-bezier(0.4, 0, 0.2, 1);
   --lune-duration-ui: 180ms;
   --lune-duration-card: 620ms;
   --lune-duration-settle: 520ms;
   --lune-duration-ambient: 700ms;
+  --lune-duration-preview-crossfade: 650ms;
+  --lune-duration-preview-hold: 160ms;
+  --lune-duration-preview-settle: 380ms;
+  --lune-duration-preview-reduced: 200ms;
   --lune-undo-window: 5000ms;
 }
 
@@ -156,6 +173,7 @@
 
   --lune-glass-control-bg: color-mix(in srgb, var(--lune-bg-surface) 42%, transparent);
   --lune-glass-nav-bg: color-mix(in srgb, var(--lune-bg-surface) 58%, transparent);
+  --lune-glass-popover-bg: color-mix(in srgb, var(--lune-bg-surface) 92%, transparent);
   --lune-glass-border: color-mix(in srgb, var(--lune-tone) 14%, transparent);
   --lune-glass-highlight-control: color-mix(in srgb, var(--lune-tone) 12%, transparent);
   --lune-glass-highlight-nav: color-mix(in srgb, var(--lune-tone) 10%, transparent);
@@ -169,6 +187,7 @@
   --lune-shadow-glow: 0 0 18px rgba(0, 0, 0, 0.08);
   --lune-shadow-glass-control: inset 0 1px 0 var(--lune-glass-highlight-control), 0 8px 24px -10px rgba(0, 0, 0, 0.35);
   --lune-shadow-glass-nav: inset 0 1px 0 var(--lune-glass-highlight-nav), 0 18px 40px -16px rgba(0, 0, 0, 0.50);
+  --lune-shadow-popover: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 16px 40px -12px rgba(0, 0, 0, 0.14);
 }
 
 @media (prefers-color-scheme: light) {
@@ -206,6 +225,13 @@
     --lune-status-danger: #d93025;
     --lune-text-on-danger: #ffffff;
 
+    --lune-glass-control-bg: color-mix(in srgb, var(--lune-bg-surface) 42%, transparent);
+    --lune-glass-nav-bg: color-mix(in srgb, var(--lune-bg-surface) 58%, transparent);
+    --lune-glass-popover-bg: color-mix(in srgb, var(--lune-bg-surface) 92%, transparent);
+    --lune-glass-border: color-mix(in srgb, var(--lune-tone) 14%, transparent);
+    --lune-glass-highlight-control: color-mix(in srgb, var(--lune-tone) 12%, transparent);
+    --lune-glass-highlight-nav: color-mix(in srgb, var(--lune-tone) 10%, transparent);
+
     --lune-ambient-opacity: 0.60;
     --lune-ambient-veil-start: 55%;
     --lune-ambient-veil-mid: 78%;
@@ -213,6 +239,9 @@
 
     --lune-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
     --lune-shadow-glow: 0 0 18px rgba(0, 0, 0, 0.08);
+    --lune-shadow-glass-control: inset 0 1px 0 var(--lune-glass-highlight-control), 0 8px 24px -10px rgba(0, 0, 0, 0.35);
+    --lune-shadow-glass-nav: inset 0 1px 0 var(--lune-glass-highlight-nav), 0 18px 40px -16px rgba(0, 0, 0, 0.50);
+    --lune-shadow-popover: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 16px 40px -12px rgba(0, 0, 0, 0.14);
   }
 }
 
@@ -253,6 +282,7 @@
 
   --lune-glass-control-bg: color-mix(in srgb, var(--lune-bg-surface) 42%, transparent);
   --lune-glass-nav-bg: color-mix(in srgb, var(--lune-bg-surface) 58%, transparent);
+  --lune-glass-popover-bg: color-mix(in srgb, var(--lune-bg-surface) 84%, transparent);
   --lune-glass-border: color-mix(in srgb, var(--lune-tone) 14%, transparent);
   --lune-glass-highlight-control: color-mix(in srgb, var(--lune-tone) 12%, transparent);
   --lune-glass-highlight-nav: color-mix(in srgb, var(--lune-tone) 10%, transparent);
@@ -266,4 +296,5 @@
   --lune-shadow-glow: 0 0 24px rgba(255, 255, 255, 0.08);
   --lune-shadow-glass-control: inset 0 1px 0 var(--lune-glass-highlight-control), 0 8px 24px -10px rgba(0, 0, 0, 0.35);
   --lune-shadow-glass-nav: inset 0 1px 0 var(--lune-glass-highlight-nav), 0 18px 40px -16px rgba(0, 0, 0, 0.50);
+  --lune-shadow-popover: inset 0 1px 0 var(--lune-glass-highlight-control), 0 20px 48px -16px rgba(0, 0, 0, 0.55);
 }
