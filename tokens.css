@@ -116,7 +116,7 @@
   --lune-duration-ui: 180ms;
   --lune-duration-card: 620ms;
   --lune-duration-settle: 520ms;
-  --lune-duration-ambient: 900ms;
+  --lune-duration-ambient: 700ms;
   --lune-undo-window: 5000ms;
 }
 

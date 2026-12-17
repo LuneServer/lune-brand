@@ -231,7 +231,7 @@ Depth comes from three layers: the veiled ambient wash at the back, opaque pictu
 
 **Glass recipes.** Control glass: graphite surface at `42%`, `1px` `tone/14%` border, `blur(24px) saturate(1.7)`. Navigation glass: the same with the surface at `58%` so labels stay legible over any artwork.
 
-**Ambient wash.** The focused artwork at `124%` size, `blur(80px) saturate(1.6)`, `85%` opacity (`60%` in light), fixed behind the view, under a veil running from `38%` to `80%` canvas (`55%` to `90%` in light). It cross-fades over `900ms` when focus moves, keeping the last loaded layer underneath so it never flashes to black.
+**Ambient wash.** The focused artwork at `124%` size, `blur(80px) saturate(1.6)`, `85%` opacity (`60%` in light), fixed behind the view, under a veil running from `38%` to `80%` canvas (`55%` to `90%` in light). It cross-fades over `700ms` when focus moves, keeping the last loaded layer underneath so it never flashes to black.
 
 ### Named Rules
 **The Glass Over Pictures Rule.** Glass exists only where a control or piece of chrome floats over a picture, video, or the ambient wash: the rail, the tab pill, toasts, arrows, Details, remove, player OSD. Content panels, cards and form fields on canvas are never glass.

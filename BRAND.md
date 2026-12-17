@@ -95,7 +95,7 @@ Lune is **"The Screen-Lit Room"** — a dark room lit only by what is playing or
 ### Glass, Ambient Wash & Scrims
 - **Control Glass:** `42%` surface fill, `1px` `tone/14%` border, `inset 0 1px 0 tone/12%`, `blur(24px) saturate(1.7)` — buttons, arrows, and OSD pills over pictures.
 - **Navigation Glass:** `58%` surface fill, `1px` `tone/14%` border, `inset 0 1px 0 tone/10%`, `blur(24px) saturate(1.7)` — floating rail, phone tab pill, toasts.
-- **Ambient Wash:** Focused artwork scaled to `124%`, `blur(80px) saturate(1.6)`, `85%` opacity (`60%` light), behind a canvas veil (`38% → 62% → 80%` dark; `55% → 78% → 90%` light), cross-fading over `900ms`.
+- **Ambient Wash:** Focused artwork scaled to `124%`, `blur(80px) saturate(1.6)`, `85%` opacity (`60%` light), behind a canvas veil (`38% → 62% → 80%` dark; `55% → 78% → 90%` light), cross-fading over `700ms`.
 - **Opaque Canvas Surfaces:** `bg-surface` (`#141417` dark / `#FFFFFF` light) with `1px` subtle border and `24px` corners for sheets, modals, forms, and insights/console panels.
 
 ### Radius Ladder
